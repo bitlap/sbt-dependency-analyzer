@@ -39,7 +39,7 @@ jobs:
           script: |
             const check = require('./.github/scripts/release-status.cjs');
             await check({github, context, core, version: process.env.RELEASE_VERSION});
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         if: steps.status.outputs.should-draft == 'true'
         with:
           version: ${{ steps.release.outputs.version }}
